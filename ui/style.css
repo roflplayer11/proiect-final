@@ -1,2 +1,64 @@
-body { font-family: serif; margin: 20px; }
-input { width: 200px; }
+* { box-sizing: border-box; }
+input, button { font: inherit; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: #eef1f5;
+  font-family: system-ui, "Segoe UI", Roboto, sans-serif;
+  color: #1f2933;
+}
+
+.card {
+  width: min(420px, 92vw);
+  padding: 28px 32px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(31, 41, 51, 0.12);
+}
+
+h1 { margin: 0 0 6px; font-size: 1.5rem; }
+.hint { margin: 0 0 18px; color: #616e7c; font-size: 0.9rem; }
+
+form { display: flex; gap: 8px; }
+
+input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #cbd2d9;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+button {
+  padding: 10px 16px;
+  border: 0;
+  border-radius: 8px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+button:hover { background: #1d4ed8; }
+
+.rezultat {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 20px;
+}
+.rezultat div {
+  padding: 12px;
+  border-radius: 8px;
+  background: #f5f7fa;
+}
+.eticheta { display: block; color: #616e7c; font-size: 0.8rem; }
+.rezultat strong { font-size: 1.4rem; }
+
+.excelent { color: #15803d; }
+.bine { color: #2563eb; }
+.suficient { color: #b45309; }
+.insuficient { color: #b91c1c; }
+.eroare { color: #b91c1c; min-height: 1em; margin: 12px 0 0; }
