@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Calculator de note</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <h1>Calculator de note</h1>
+  <p>Introduceți notele separate prin virgulă:</p>
+  <input id="note" value="8, 9, 10">
+  <button onclick="calculeaza()">Calculează</button>
+  <p id="rezultat"></p>
+  <script>
+    function calculeaza() {
+      const note = document.getElementById("note").value.split(",").map(Number);
+      const m = note.reduce((a, b) => a + b, 0) / note.length;
+      document.getElementById("rezultat").textContent = "Media: " + m.toFixed(2);
+    }
+    calculeaza();
+  </script>
+</body>
+</html>
