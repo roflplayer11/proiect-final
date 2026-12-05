@@ -2,21 +2,52 @@
 <html lang="ro">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Calculator de note</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <h1>Calculator de note</h1>
-  <p>Introduceți notele separate prin virgulă:</p>
-  <input id="note" value="8, 9, 10">
-  <button onclick="calculeaza()">Calculează</button>
-  <p id="rezultat"></p>
+  <main class="card">
+    <h1>Calculator de note</h1>
+    <p class="hint">Introduceți notele (1–10), separate prin virgulă.</p>
+    <form id="form">
+      <input id="note" value="8, 9, 10" aria-label="Note">
+      <button type="submit">Calculează</button>
+    </form>
+    <section id="rezultat" class="rezultat" aria-live="polite">
+      <div><span class="eticheta">Media</span><strong id="media">–</strong></div>
+      <div><span class="eticheta">Calificativ</span><strong id="calificativ">–</strong></div>
+    </section>
+    <p id="eroare" class="eroare"></p>
+  </main>
   <script>
-    function calculeaza() {
-      const note = document.getElementById("note").value.split(",").map(Number);
-      const m = note.reduce((a, b) => a + b, 0) / note.length;
-      document.getElementById("rezultat").textContent = "Media: " + m.toFixed(2);
+    // aceleași praguri ca în note.py
+    function calificativ(m) {
+      if (m >= 9) return "excelent";
+      if (m >= 7) return "bine";
+      if (m >= 5) return "suficient";
+      return "insuficient";
     }
+
+    function calculeaza(e) {
+      if (e) e.preventDefault();
+      const eroare = document.getElementById("eroare");
+      const note = document.getElementById("note").value
+        .split(",").map(s => s.trim()).filter(s => s !== "").map(Number);
+      if (note.length === 0 || note.some(n => isNaN(n) || n < 1 || n > 10)) {
+        eroare.textContent = "Notele trebuie să fie numere între 1 și 10.";
+        return;
+      }
+      eroare.textContent = "";
+      const m = note.reduce((a, b) => a + b, 0) / note.length;
+      const c = calificativ(m);
+      document.getElementById("media").textContent = m.toFixed(2);
+      const el = document.getElementById("calificativ");
+      el.textContent = c;
+      el.className = c;
+    }
+
+    document.getElementById("form").addEventListener("submit", calculeaza);
     calculeaza();
   </script>
 </body>
